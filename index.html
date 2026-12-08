@@ -146,39 +146,85 @@
     letter-spacing:.08em;color:var(--ink);
   }
 
-  /* —— 02 问题 —— */
-  .p02 .rule{position:absolute;left:60px;top:146px}
-  .metrics{
-    position:absolute;left:60px;top:180px;right:60px;
-    display:flex;gap:72px;align-items:flex-end;
+  /* —— 02 调研 —— */
+  .p02 .rule{position:absolute;left:60px;top:94px}
+  .p02 .title{position:absolute;left:60px;top:116px;font-size:46px;line-height:1.25}
+  .p02 .lead{
+    position:absolute;left:60px;top:178px;width:1160px;
+    font-family:var(--sans);font-size:16px;line-height:1.4;color:var(--dim);letter-spacing:.02em;white-space:nowrap;
   }
-  .metric{height:112px;display:flex;align-items:baseline;white-space:nowrap}
-  .metric .num{
-    font-family:var(--serif);font-weight:600;font-size:96px;line-height:1;
-    letter-spacing:-.03em;color:var(--ink);
+  .research-cards{position:absolute;left:60px;right:60px;top:222px;display:flex;gap:18px}
+  .research-card{
+    flex:1;height:272px;background:var(--surface);
+    border:1px solid var(--line);border-top:2px solid var(--red);
+    padding:26px 26px 22px;display:flex;flex-direction:column;
   }
-  .metric .unit{font-family:var(--sans);font-size:18px;line-height:1;color:var(--muted);margin-left:12px;letter-spacing:.02em}
-  .metric .word{
-    position:relative;top:28px;
-    font-family:var(--song);font-weight:700;font-size:62px;line-height:1;
-    letter-spacing:.01em;color:var(--ink);
+  .research-card .big{display:flex;align-items:baseline;white-space:nowrap}
+  .research-card .big .num{
+    font-family:var(--serif);font-weight:600;font-size:84px;line-height:1;letter-spacing:-.03em;color:var(--ink);
   }
-  .p02 .divider{position:absolute;left:60px;right:60px;top:330px;border-top:1px solid var(--line)}
-  .p02 .headline{
-    position:absolute;left:60px;top:362px;
-    font-family:var(--song);font-weight:700;font-size:42px;line-height:1.3;
-    letter-spacing:.01em;color:var(--ink);
+  .research-card .big .unit{margin-left:12px;font-family:var(--sans);font-size:18px;line-height:1;color:var(--muted)}
+  .research-card .big .word{
+    font-family:var(--song);font-weight:700;font-size:38px;line-height:1;letter-spacing:.01em;color:var(--ink);
   }
-  .p02 .body{
-    position:absolute;left:60px;top:440px;width:960px;
-    font-family:var(--sans);font-size:17px;line-height:1.95;color:var(--dim);
-    letter-spacing:.01em;
+  .research-card .name{
+    margin-top:22px;font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.4;color:var(--ink);
   }
-  .p02 .body p+p{margin-top:0}
+  .research-card .desc{
+    margin-top:auto;font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--muted);
+  }
+  .p02 .foot-line{position:absolute;left:60px;right:60px;top:528px;border-top:1px solid var(--line)}
+  .p02 .conclusion{
+    position:absolute;left:60px;top:552px;display:flex;align-items:center;gap:18px;
+  }
+  .p02 .conclusion .bar{width:2px;height:26px;background:var(--red)}
+  .p02 .conclusion .text{
+    font-family:var(--song);font-size:22px;line-height:1.5;color:var(--ink);letter-spacing:.02em;white-space:nowrap;
+  }
 
-  /* —— 03 一条线 —— */
+  /* —— 03 三层架构 —— */
   .p03 .rule{position:absolute;left:60px;top:94px}
-  .p03 .title{position:absolute;left:60px;top:116px;font-size:48px;line-height:1.2}
+  .p03 .title{position:absolute;left:60px;top:116px;font-size:44px;line-height:1.25}
+  .arch-stack{position:absolute;left:60px;right:60px;top:186px;display:flex;flex-direction:column;gap:20px}
+  .arch-layer{
+    height:112px;background:var(--surface);border:1px solid var(--line);
+    display:flex;align-items:center;
+  }
+  .arch-layer .tag{
+    width:250px;flex:none;height:100%;padding:0 26px;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+    border-right:1px solid var(--line);
+  }
+  .arch-layer .tag .no{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red)}
+  .arch-layer .tag .nm{font-family:var(--song);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink);white-space:nowrap}
+  .arch-layer .tag .en{font:400 10px/1 var(--mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+  .arch-layer .parts{flex:1;display:flex;align-items:center;gap:12px;padding:0 24px}
+  .arch-part{
+    flex:1;height:64px;border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  }
+  .arch-part.hot{border-color:rgba(212,20,50,.65)}
+  .arch-part .nm{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.2;color:var(--ink);white-space:nowrap}
+  .arch-part .nm em{font-style:normal;color:var(--red)}
+  .arch-part .ds{font:400 11px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
+  .arch-part .plus{flex:none;font:400 14px/1 var(--mono);color:var(--red)}
+  .arch-flow{
+    position:absolute;left:60px;right:60px;top:172px;height:20px;
+    display:flex;justify-content:center;align-items:center;
+    font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--red);
+  }
+  .p03 .stack-line{position:absolute;left:60px;right:60px;top:588px;border-top:1px solid var(--line)}
+  .stack-tags{position:absolute;left:60px;top:600px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .stack-tags .lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--red);margin-right:4px}
+  .stack-tags .chip{
+    font:400 12px/1 var(--mono);letter-spacing:.02em;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);
+  }
+  .stack-tags .note{font:400 11px/1 var(--mono);color:var(--muted);margin-left:4px}
+
+  /* —— 04 一条线 —— */
+  .p04 .rule{position:absolute;left:60px;top:94px}
+  .p04 .title{position:absolute;left:60px;top:116px;font-size:48px;line-height:1.2}
   .line-cards{
     position:absolute;left:60px;right:60px;top:210px;
     display:flex;gap:18px;
@@ -197,13 +243,13 @@
     margin-top:auto;font-family:var(--sans);font-size:14px;line-height:1.75;
     color:var(--dim);letter-spacing:.01em;
   }
-  .p03 .foot-line{position:absolute;left:60px;right:60px;top:522px;border-top:1px solid var(--line)}
-  .p03 .conclusion{
+  .p04 .foot-line{position:absolute;left:60px;right:60px;top:522px;border-top:1px solid var(--line)}
+  .p04 .conclusion{
     position:absolute;left:60px;top:548px;
     font-family:var(--song);font-size:20px;line-height:1.6;color:var(--ink);letter-spacing:.02em;
   }
 
-  /* —— 04 / 05 / 06 左分点清单 + 右实景截图 —— */
+  /* —— 05 / 06 / 07 左分点清单 + 右实景截图 —— */
   .list-stage .rule{position:absolute;left:60px;top:94px}
   .list-stage .title{position:absolute;left:60px;top:116px;font-size:44px;line-height:1.25}
   .list-stage .lead{
@@ -229,7 +275,7 @@
     font-family:var(--sans);font-size:13px;line-height:1.35;
     color:var(--muted);letter-spacing:.01em;white-space:nowrap;
   }
-  .p04 .caption, .p05 .caption{
+  .p05 .caption, .p06 .caption, .p07 .caption{
     position:absolute;right:60px;top:88px;
     font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted);
   }
@@ -241,30 +287,27 @@
   .phone-frame img{
     width:240px;height:520px;border-radius:13px;object-fit:contain;display:block;background:var(--surface);
   }
-  .p06 .caption{
-    position:absolute;right:60px;top:88px;
-    font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted);
-  }
   .desktop-frame{
     position:absolute;right:60px;top:150px;width:596px;height:378px;
     background:var(--surface);border:1px solid var(--line);border-radius:12px;
     padding:10px;box-shadow:0 26px 70px rgba(0,0,0,.5);
   }
   .desktop-frame img{width:574px;height:358.75px;border-radius:6px;object-fit:contain;display:block;background:var(--surface)}
-  .p06 .desk-note{
+  .p07 .desk-note{
     position:absolute;right:60px;top:546px;width:596px;text-align:right;
     font:400 12px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted);
   }
 
-  /* —— 07 自校准 —— */
-  .p07 .rule{position:absolute;left:60px;top:74px}
-  .p07 .title{position:absolute;left:60px;top:96px;font-size:52px;line-height:1.2}
-  .p07 .subtitle{
-    position:absolute;left:60px;top:160px;
+  /* —— 08 RSI 自进化 —— */
+  .p08 .rule{position:absolute;left:60px;top:86px}
+  .p08 .title{position:absolute;left:60px;top:108px;font-size:48px;line-height:1.2}
+  .p08 .subtitle{
+    position:absolute;left:60px;top:170px;
     font-family:var(--sans);font-size:17px;line-height:1.4;color:var(--dim);letter-spacing:.04em;
   }
+  .p08 .subtitle .hl{color:var(--red);font-weight:600}
   .cal-stage{
-    position:absolute;left:150px;top:205px;width:980px;height:360px;
+    position:absolute;left:150px;top:214px;width:980px;height:360px;
     background:var(--surface);border:1px solid var(--line);border-radius:24px;
     box-shadow:0 24px 70px rgba(0,0,0,.45);
   }
@@ -286,48 +329,77 @@
     font:400 13px/1.3 var(--mono);letter-spacing:.02em;color:var(--muted);
   }
 
-  /* —— 08 试点 —— */
-  .p08 .rule{position:absolute;left:60px;top:88px}
-  .p08 .title{position:absolute;left:60px;top:110px;font-size:50px;line-height:1.2}
-  .p08 .hotel{
+  /* —— 09 试点 —— */
+  .p09 .rule{position:absolute;left:60px;top:88px}
+  .p09 .title{position:absolute;left:60px;top:110px;font-size:50px;line-height:1.2}
+  .p09 .hotel{
     position:absolute;left:60px;top:238px;
     font-family:var(--sans);font-size:20px;line-height:1.4;color:var(--dim);letter-spacing:.02em;
   }
-  .p08 .big{position:absolute;left:60px;top:270px;display:flex;align-items:baseline}
-  .p08 .big .num{
+  .p09 .big{position:absolute;left:60px;top:270px;display:flex;align-items:baseline}
+  .p09 .big .num{
     font-family:var(--serif);font-weight:600;font-size:130px;line-height:1;letter-spacing:-.03em;color:var(--ink);
   }
-  .p08 .big .unit{margin-left:14px;font-family:var(--sans);font-size:22px;line-height:1;color:var(--muted)}
-  .p08 .locale{
+  .p09 .big .unit{margin-left:14px;font-family:var(--sans);font-size:22px;line-height:1;color:var(--muted)}
+  .p09 .locale{
     position:absolute;left:60px;top:418px;
     font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--muted);letter-spacing:.04em;
   }
-  .pilot-list{position:absolute;left:600px;right:60px;top:112px}
+  .pilot-list{position:absolute;left:600px;right:60px;top:96px}
   .pilot-row{padding:12px 0 14px;border-top:1px solid var(--line)}
   .pilot-row .k{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
   .pilot-row .v{
     margin-top:10px;font-family:var(--sans);font-size:20px;line-height:1.35;color:var(--ink);letter-spacing:.01em;
   }
   .pilot-row .v.mono{font-family:var(--mono);font-size:17px;letter-spacing:.01em}
-  .p08 .closing{
+  .p09 .closing{
     position:absolute;left:60px;top:570px;display:flex;align-items:center;gap:18px;
   }
-  .p08 .closing .bar{width:2px;height:26px;background:var(--red)}
-  .p08 .closing .text{
+  .p09 .closing .bar{width:2px;height:26px;background:var(--red)}
+  .p09 .closing .text{
     font-family:var(--song);font-size:22px;line-height:1.5;color:var(--ink);letter-spacing:.02em;
   }
-  .qr-row{position:absolute;left:600px;top:420px;display:flex;gap:20px}
+  .qr-row{display:flex;gap:20px}
   .qr-card{
     width:150px;height:222px;background:#FFFFFF;border-radius:14px;
     padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;
     box-shadow:0 18px 40px rgba(0,0,0,.45);
   }
-  .qr-card img{width:122px;height:122px;display:block;border-radius:0;object-fit:contain;background:#fff}
-  .qr-row.portrait{top:366px}
-  .qr-row.portrait .qr-card{width:170px;height:252px;padding:26px 14px 18px}
-  .qr-row.portrait .qr-card img{width:142px;height:142px}
-  .qr-row.portrait .qr-t{margin-top:auto;font-size:15px;white-space:nowrap;color:#1D1D1F;font-weight:600}
-  .qr-row.portrait .qr-s{margin-top:5px;font:400 11px/1.3 var(--mono);color:#52525B;white-space:nowrap}
+
+  /* —— 10 公司与团队 —— */
+  .p10 .rule{position:absolute;left:60px;top:86px}
+  .p10 .brand{
+    position:absolute;left:60px;top:108px;
+    font-family:var(--song);font-weight:700;font-size:38px;line-height:1.25;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
+  }
+  .p10 .legal{
+    position:absolute;left:60px;top:160px;
+    font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap;
+  }
+  .p10 .pitch{
+    position:absolute;left:60px;top:200px;width:540px;
+    font-family:var(--song);font-weight:700;font-size:25px;line-height:1.45;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
+  }
+  .p10 .phil{
+    position:absolute;left:60px;top:246px;width:540px;
+    font-family:var(--sans);font-size:14px;line-height:1.75;color:var(--dim);letter-spacing:.01em;
+  }
+  .team-list{position:absolute;left:60px;right:60px;top:302px;display:flex;gap:18px;align-items:flex-start}
+  .team-card{
+    flex:1;height:214px;background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--red);
+    padding:22px 24px 20px;display:flex;flex-direction:column;
+  }
+  .team-list.left{right:474px}
+  .team-card .who{display:flex;align-items:baseline;gap:12px}
+  .team-card .nm{font-family:var(--song);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink);white-space:nowrap}
+  .team-card .role{font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--red);white-space:nowrap}
+  .team-card .title{margin-top:14px;font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.4;color:var(--dim);white-space:nowrap}
+  .team-card .desc{margin-top:auto;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--muted)}
+  .p10 .qr-side{position:absolute;right:60px;top:186px;width:170px;overflow:visible;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .p10 .qr-side .qr-card{flex:none;width:170px;height:252px;padding:18px 14px 14px}
+  .p10 .qr-side .qr-card .qr-img{width:142px;height:142px}
+  .p10 .qr-side .qr-t{margin-top:auto;font-size:15px;white-space:nowrap;color:#1D1D1F;font-weight:600}
+  .p10 .qr-side .qr-s{margin-top:5px;font:400 11px/1.3 var(--mono);color:#52525B;white-space:nowrap}
 
   /* —— 屏幕放映 —— */
   #hint{
@@ -378,7 +450,7 @@
   <section class="page cover active" data-page="1" aria-label="封面">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">01 / 08</span>
+      <span class="pg">01 / 10</span>
     </header>
     <div class="rule"></div>
     <div class="wordmark">
@@ -389,32 +461,116 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 02 问题 -->
-  <section class="page p02" data-page="2" aria-label="问题">
+  <!-- 02 调研 -->
+  <section class="page p02" data-page="2" aria-label="前期调研与行业洞察">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">02 / 08</span>
+      <span class="pg">02 / 10</span>
     </header>
     <div class="rule"></div>
-    <div class="metrics">
-      <div class="metric"><span class="num">186</span><span class="unit">间房</span></div>
-      <div class="metric"><span class="num">0</span><span class="unit">硬件改造</span></div>
-      <div class="metric"><span class="word">月底盲区</span></div>
+    <h1 class="title">先摸清酒店一线，再写第一行代码</h1>
+    <div class="lead">实地拆解西交利物浦国际会议中心（186 间房）与苏州、上海独立酒店一线流程，横向对比传统 PMS 与智能硬件方案。</div>
+    <div class="research-cards">
+      <div class="research-card">
+        <div class="big"><span class="num">186</span><span class="unit">间房</span></div>
+        <div class="name">会议型酒店峰谷波动大、耗品 SKU 多</div>
+        <div class="desc">保洁靠手记易漏账，<br>月底才知亏损。</div>
+      </div>
+      <div class="research-card">
+        <div class="big"><span class="num">0</span><span class="unit">硬件改造</span></div>
+        <div class="name">独立酒店改不动传统 PMS</div>
+        <div class="desc">不愿铺设高价传感器，<br>必须零硬件即插即用。</div>
+      </div>
+      <div class="research-card">
+        <div class="big"><span class="word">房内体验盲区</span></div>
+        <div class="name">缺一个房内直达入口</div>
+        <div class="desc">加领备品、免打扰、环境小问题<br>易拖成前台催单与公网差评。</div>
+      </div>
     </div>
-    <div class="divider"></div>
-    <h1 class="headline">不是保洁不想记，是原有工具接不住</h1>
-    <div class="body">
-      <p>托盘损耗靠手记，月底一翻账，缺口早对不上。</p>
-      <p>住客的小事没人接，拖到网上就是一条差评；传统 PMS 又改不动。</p>
+    <div class="foot-line"></div>
+    <div class="conclusion">
+      <span class="bar"></span>
+      <span class="text">唯一可行解：围绕真实门店流程定制 AI-Native FDE 解决方案。</span>
     </div>
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 03 一条线 -->
-  <section class="page p03" data-page="3" aria-label="一条线四段">
+  <!-- 03 三层架构 -->
+  <section class="page p03" data-page="3" aria-label="方案设计与系统架构">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">03 / 08</span>
+      <span class="pg">03 / 10</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">不改 PMS 的三层架构与轻量化技术栈</h1>
+    <div class="arch-flow">数据上行 · 实时下行</div>
+    <div class="arch-stack">
+      <div class="arch-layer">
+        <div class="tag">
+          <span class="no">01</span>
+          <span class="nm">现场采集层</span>
+          <span class="en">CAPTURE</span>
+        </div>
+        <div class="parts">
+          <div class="arch-part"><span class="nm">保洁拍记手机端 <em>/staff</em></span><span class="ds">拍照即识别</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">住客扫码礼宾端 <em>/guest</em></span><span class="ds">扫码即用，免下载</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">口令 / 手动降级兜底</span><span class="ds">断网也能记</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="tag">
+          <span class="no">02</span>
+          <span class="nm">AI 决策与自校准层</span>
+          <span class="en">DECIDE</span>
+        </div>
+        <div class="parts">
+          <div class="arch-part hot"><span class="nm">多模态视觉大模型</span><span class="ds">逐格识别</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">本地房型 / 光线先验</span><span class="ds">按店学，越用越准</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">全渠道口碑雷达</span><span class="ds">差评苗头早发现</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part hot"><span class="nm">RSI 自进化引擎</span><span class="ds">一次纠偏全店生效</span></div>
+        </div>
+      </div>
+      <div class="arch-layer">
+        <div class="tag">
+          <span class="no">03</span>
+          <span class="nm">实时账本与底座层</span>
+          <span class="en">LEDGER</span>
+        </div>
+        <div class="parts">
+          <div class="arch-part"><span class="nm">Node.js v24</span><span class="ds">单进程起步</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">SQLite 单房 / 批次账本</span><span class="ds">装在自己服务器</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">SSE 多端毫秒级联动</span><span class="ds">一单全端可见</span></div>
+          <span class="plus">+</span>
+          <div class="arch-part"><span class="nm">路演遥控 <em>/demo</em></span><span class="ds">现场一键演示</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stack-line"></div>
+    <div class="stack-tags">
+      <span class="lbl">技术栈</span>
+      <span class="chip">Node.js 24</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">多模态视觉大模型</span>
+      <span class="chip">SSE 实时流</span>
+      <span class="chip">Playwright</span>
+      <span class="chip">HyperFrames</span>
+      <span class="note">0 外部重型依赖</span>
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 04 一条线 -->
+  <section class="page p04" data-page="4" aria-label="一条线四段">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">04 / 10</span>
     </header>
     <div class="rule"></div>
     <h1 class="title">一条线，四段</h1>
@@ -436,7 +592,7 @@
       </div>
       <div class="line-card">
         <div class="tag">04</div>
-        <div class="name">越用越准自校准</div>
+        <div class="name">RSI 越用越准</div>
         <div class="desc">一次人工纠偏，全店跟着变准。</div>
       </div>
     </div>
@@ -445,11 +601,11 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 04 拍托盘 -->
-  <section class="page list-stage p04" data-page="4" aria-label="一线拍记端">
+  <!-- 05 拍托盘 -->
+  <section class="page list-stage p05" data-page="5" aria-label="一线拍记端">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">04 / 08</span>
+      <span class="pg">05 / 10</span>
     </header>
     <div class="rule"></div>
     <h1 class="title">拍托盘，自动入账</h1>
@@ -469,11 +625,11 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 05 差评不出房门 -->
-  <section class="page list-stage p05" data-page="5" aria-label="住客礼宾端">
+  <!-- 06 差评不出房门 -->
+  <section class="page list-stage p06" data-page="6" aria-label="住客礼宾端">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">05 / 08</span>
+      <span class="pg">06 / 10</span>
     </header>
     <div class="rule"></div>
     <h1 class="title">差评不出房门</h1>
@@ -493,11 +649,11 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 06 全局账本 -->
-  <section class="page list-stage p06" data-page="6" aria-label="店长全局账本与口碑雷达">
+  <!-- 07 全局账本 -->
+  <section class="page list-stage p07" data-page="7" aria-label="店长全局账本与口碑雷达">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">06 / 08</span>
+      <span class="pg">07 / 10</span>
     </header>
     <div class="rule"></div>
     <h1 class="title">店长一屏看清每一间房的账</h1>
@@ -518,15 +674,15 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 07 自校准 -->
-  <section class="page p07" data-page="7" aria-label="越用越准">
+  <!-- 08 RSI 自进化 -->
+  <section class="page p08" data-page="8" aria-label="RSI 自进化闭环">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">07 / 08</span>
+      <span class="pg">08 / 10</span>
     </header>
     <div class="rule"></div>
-    <h1 class="title">越用越准</h1>
-    <div class="subtitle">自校准闭环</div>
+    <h1 class="title">越用越准 · RSI 自进化闭环</h1>
+    <div class="subtitle"><span class="hl">RSI 自进化</span> · 自我改进 · 自我迭代</div>
     <div class="cal-stage">
       <div class="cal-old">
         <div class="label">学习前</div>
@@ -548,16 +704,16 @@
         <div class="label">免人工直通率</div>
         <div class="num">91%</div>
       </div>
-      <div class="cal-note">1208 房反光样本 · 一线纠偏自动沉淀</div>
+      <div class="cal-note">1208 房反光样本 · 人工纠偏自动沉淀为房型先验，系统持续自我迭代</div>
     </div>
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 08 试点 -->
-  <section class="page p08" data-page="8" aria-label="首站试点">
+  <!-- 09 试点 -->
+  <section class="page p09" data-page="9" aria-label="首站试点与开源展示">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">08 / 08</span>
+      <span class="pg">09 / 10</span>
     </header>
     <div class="rule"></div>
     <h1 class="title">首站试点，即装即跑</h1>
@@ -567,10 +723,14 @@
     <div class="pilot-list">
       <div class="pilot-row">
         <div class="k">首站计划</div>
-        <div class="v">1 层 · 20 间 · 4 周</div>
+        <div class="v">1 层 · 20 间房 · 4 周试点</div>
       </div>
       <div class="pilot-row">
-        <div class="k">公开方案与展示仓库</div>
+        <div class="k">落地方式</div>
+        <div class="v">零硬件投入 · 按店定制</div>
+      </div>
+      <div class="pilot-row">
+        <div class="k">公开方案与演示仓</div>
         <div class="v mono">github.com/AlphaFDE/hotile-ai</div>
       </div>
       <div class="pilot-row">
@@ -578,21 +738,47 @@
         <div class="v mono">alphafde.github.io/hotile-ai</div>
       </div>
     </div>
-    <div class="qr-row portrait">
-      <div class="qr-card">
-        <img class="qr-img" src="assets/consultation-qr.jpg" alt="AlphaFDE 咨询二维码">
-        <div class="qr-t">AlphaFDE 咨询</div>
-        <div class="qr-s">微信扫码</div>
-      </div>
-      <div class="qr-card">
-        <img class="qr-img" src="assets/ppt-qr.png" alt="在线版 PPT 二维码">
-        <div class="qr-t">在线版 PPT</div>
-        <div class="qr-s">扫码查看</div>
-      </div>
-    </div>
     <div class="closing">
       <span class="bar"></span>
       <span class="text">先让一层楼跑起来，再谈整间店。</span>
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 10 公司与团队 -->
+  <section class="page p10" data-page="10" aria-label="AlphaFDE 公司与团队">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">10 / 10</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="brand">阿尔法前沿部署 · AlphaFDE</h1>
+    <div class="legal">杭州出片喵科技有限公司</div>
+    <div class="pitch">具有顶尖品味与格调的 AI 落地团队</div>
+    <div class="phil">核心关注判断力、决策力、品味与审美；不堆砌概念，只交付真正值得长期运行的业务系统。</div>
+    <div class="team-list left">
+      <div class="team-card">
+        <div class="who"><span class="nm">AlphaFDE-小腾</span><span class="role">全栈 AI 工程师</span></div>
+        <div class="title">湖州黑客松总冠军 &amp; 最佳需求洞察奖</div>
+        <div class="desc">把说不清、接不上的流程，拆成能落地的小步骤，做成每天愿意用的系统。</div>
+      </div>
+      <div class="team-card">
+        <div class="who"><span class="nm">Wick</span><span class="role">跨境与产品负责人</span></div>
+        <div class="title">前阿里云资深交互设计</div>
+        <div class="desc">把复杂技术做成一看就会用的工具，跑通海外内容与投放的增长链路。</div>
+      </div>
+    </div>
+    <div class="qr-row qr-side stacked">
+      <div class="qr-card">
+        <img class="qr-img" src="assets/consultation-qr.jpg" alt="AlphaFDE 微信咨询二维码">
+        <div class="qr-t">微信扫码 · AlphaFDE 咨询</div>
+        <div class="qr-s">加微信聊聊</div>
+      </div>
+      <div class="qr-card">
+        <img class="qr-img" src="assets/ppt-qr.png" alt="在线版 PPT 二维码">
+        <div class="qr-t">扫码查看 · 在线版 PPT</div>
+        <div class="qr-s">扫码查看</div>
+      </div>
     </div>
     <div class="site">AlphaFDE.cn</div>
   </section>
