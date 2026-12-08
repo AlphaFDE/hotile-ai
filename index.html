@@ -1,835 +1,513 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hotile AI · 2 分钟路演</title>
-<style>
-  @page { size: 1280px 720px; margin: 0; }
-
-  /* —— alphaGTM 黑 —— */
-  :root{
-    --canvas:#0A0A0A;
-    --surface:#141416;
-    --ink:#F2EFE8;
-    --dim:#C9C4B6;
-    --muted:#8E8A80;
-    --line:rgba(242,239,232,0.14);
-    --red:#D41432;
-    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-    --song:"Songti SC","Noto Serif SC","STSongti-SC-Regular",serif;
-    --sans:"PingFang SC","Helvetica Neue",Helvetica,Arial,sans-serif;
-    --mono:"JetBrains Mono","SF Mono",Menlo,monospace;
-  }
-
-  @font-face{
-    font-family:"Pinyon Script";
-    src:url("assets/fonts/PinyonScript.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Source Serif 4";
-    src:url("assets/fonts/source-serif-4-v15-latin-regular.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Source Serif 4";
-    src:url("assets/fonts/source-serif-4-v15-latin-600.woff2") format("woff2");
-    font-weight:600;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Source Serif 4";
-    src:url("assets/fonts/source-serif-4-v15-latin-italic.woff2") format("woff2");
-    font-weight:400;font-style:italic;font-display:block;
-  }
-  @font-face{
-    font-family:"JetBrains Mono";
-    src:url("assets/fonts/jetbrains-mono-v24-latin-regular.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"JetBrains Mono";
-    src:url("assets/fonts/jetbrains-mono-v24-latin-500.woff2") format("woff2");
-    font-weight:500;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"JetBrains Mono";
-    src:url("assets/fonts/jetbrains-mono-v24-latin-700.woff2") format("woff2");
-    font-weight:700;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Noto Serif SC";
-    src:url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Noto Serif SC";
-    src:url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
-    font-weight:700;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Songti SC";
-    src:local("Songti SC Regular"),local("STSongti-SC-Regular"),
-        url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"Songti SC";
-    src:local("Songti SC Bold"),local("STSongti-SC-Bold"),
-        url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
-    font-weight:700;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"PingFang SC";
-    src:local("PingFang SC Regular"),local("PingFangSC-Regular"),
-        url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
-    font-weight:400;font-style:normal;font-display:block;
-  }
-  @font-face{
-    font-family:"PingFang SC";
-    src:local("PingFang SC Semibold"),local("PingFangSC-Semibold"),
-        url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
-    font-weight:600;font-style:normal;font-display:block;
-  }
-
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{
-    background:#050505;
-    -webkit-font-smoothing:antialiased;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
-  body{font-family:var(--sans);color:var(--ink);overflow:hidden}
-  .deck{position:relative;width:1280px;height:720px;margin:0 auto;transform-origin:center center}
-
-  .page{
-    position:relative;width:1280px;height:720px;overflow:hidden;
-    background:var(--canvas);color:var(--ink);
-    page-break-after:always;break-after:page;
-  }
-  .page:last-child{page-break-after:auto;break-after:auto}
-
-  /* —— 固定落款 —— */
-  .hd{
-    position:absolute;left:60px;right:60px;top:40px;height:44px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .logo{width:44px;height:44px;border-radius:10px;object-fit:cover;display:block}
-  .pg{font:400 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
-  .site{
-    position:absolute;left:60px;bottom:30px;
-    font:400 14px/1 var(--mono);letter-spacing:.02em;color:var(--muted);
-  }
-  .cover .hd{height:88px}
-  .cover .logo{width:88px;height:88px;border-radius:18px}
-
-  .rule{width:44px;height:3px;background:var(--red);border-radius:1.5px}
-  .title{font-family:var(--song);font-weight:400;color:var(--ink);letter-spacing:.01em}
-
-  /* —— 01 封面 —— */
-  .cover .rule{position:absolute;left:120px;top:198px}
-  .wordmark{
-    position:absolute;left:120px;top:238px;
-    display:flex;align-items:baseline;
-  }
-  .wordmark .hotile{
-    font-family:"Pinyon Script",cursive;font-size:152px;line-height:1.3;
-    color:var(--red);padding-right:10px;white-space:nowrap;
-  }
-  .wordmark .ai{
-    font-family:var(--serif);font-style:italic;font-size:58px;line-height:1;
-    color:var(--ink);letter-spacing:-.01em;
-  }
-  .cover .cn{
-    position:absolute;left:124px;top:474px;
-    font-family:var(--song);font-size:32px;line-height:1.4;font-weight:400;
-    letter-spacing:.08em;color:var(--ink);
-  }
-
-  /* —— 02 调研 —— */
-  .p02 .rule{position:absolute;left:60px;top:94px}
-  .p02 .title{position:absolute;left:60px;top:116px;font-size:46px;line-height:1.25}
-  .p02 .lead{
-    position:absolute;left:60px;top:178px;width:1160px;
-    font-family:var(--sans);font-size:16px;line-height:1.4;color:var(--dim);letter-spacing:.02em;white-space:nowrap;
-  }
-  .research-cards{position:absolute;left:60px;right:60px;top:222px;display:flex;gap:18px}
-  .research-card{
-    flex:1;height:272px;background:var(--surface);
-    border:1px solid var(--line);border-top:2px solid var(--red);
-    padding:26px 26px 22px;display:flex;flex-direction:column;
-  }
-  .research-card .big{display:flex;align-items:baseline;white-space:nowrap}
-  .research-card .big .num{
-    font-family:var(--serif);font-weight:600;font-size:84px;line-height:1;letter-spacing:-.03em;color:var(--ink);
-  }
-  .research-card .big .unit{margin-left:12px;font-family:var(--sans);font-size:18px;line-height:1;color:var(--muted)}
-  .research-card .big .word{
-    font-family:var(--song);font-weight:700;font-size:38px;line-height:1;letter-spacing:.01em;color:var(--ink);
-  }
-  .research-card .name{
-    margin-top:22px;font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.4;color:var(--ink);
-  }
-  .research-card .desc{
-    margin-top:auto;font-family:var(--sans);font-size:13px;line-height:1.75;color:var(--muted);
-  }
-  .p02 .foot-line{position:absolute;left:60px;right:60px;top:528px;border-top:1px solid var(--line)}
-  .p02 .conclusion{
-    position:absolute;left:60px;top:552px;display:flex;align-items:center;gap:18px;
-  }
-  .p02 .conclusion .bar{width:2px;height:26px;background:var(--red)}
-  .p02 .conclusion .text{
-    font-family:var(--song);font-size:22px;line-height:1.5;color:var(--ink);letter-spacing:.02em;white-space:nowrap;
-  }
-
-  /* —— 03 三层架构 —— */
-  .p03 .rule{position:absolute;left:60px;top:94px}
-  .p03 .title{position:absolute;left:60px;top:116px;font-size:44px;line-height:1.25}
-  .arch-stack{position:absolute;left:60px;right:60px;top:198px;display:flex;flex-direction:column;gap:18px}
-  .arch-layer{
-    height:112px;background:var(--surface);border:1px solid var(--line);
-    display:flex;align-items:center;
-  }
-  .arch-layer .tag{
-    width:250px;flex:none;height:100%;padding:0 26px;
-    display:flex;flex-direction:column;justify-content:center;gap:8px;
-    border-right:1px solid var(--line);
-  }
-  .arch-layer .tag .no{font:600 12px/1 var(--mono);letter-spacing:.1em;color:var(--red)}
-  .arch-layer .tag .nm{font-family:var(--song);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink);white-space:nowrap}
-  .arch-layer .tag .en{font:400 10px/1 var(--mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap}
-  .arch-layer .parts{flex:1;display:flex;align-items:center;gap:12px;padding:0 24px}
-  .arch-part{
-    flex:1;height:64px;border:1px solid var(--line);border-radius:8px;
-    padding:11px 14px;display:flex;flex-direction:column;justify-content:center;gap:6px;
-  }
-  .arch-part.hot{border-color:rgba(212,20,50,.65)}
-  .arch-part .nm{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.2;color:var(--ink);white-space:nowrap}
-  .arch-part .nm em{font-style:normal;color:var(--red)}
-  .arch-part .ds{font:400 11px/1.2 var(--mono);color:var(--muted);white-space:nowrap}
-  .arch-part .plus{flex:none;font:400 14px/1 var(--mono);color:var(--red)}
-  .arch-flow{
-    position:absolute;left:60px;right:60px;top:170px;height:20px;
-    display:flex;justify-content:center;align-items:center;
-    font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--red);
-  }
-  .p03 .stack-line{position:absolute;left:60px;right:60px;top:588px;border-top:1px solid var(--line)}
-  .stack-tags{position:absolute;left:60px;top:600px;display:flex;align-items:center;gap:10px;white-space:nowrap}
-  .stack-tags .lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--red);margin-right:4px}
-  .stack-tags .chip{
-    font:400 12px/1 var(--mono);letter-spacing:.02em;color:var(--dim);
-    border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);
-  }
-  .stack-tags .note{font:400 11px/1 var(--mono);color:var(--muted);margin-left:4px}
-
-  /* —— 04 一条线 —— */
-  .p04 .rule{position:absolute;left:60px;top:94px}
-  .p04 .title{position:absolute;left:60px;top:116px;font-size:48px;line-height:1.2}
-  .line-cards{
-    position:absolute;left:60px;right:60px;top:210px;
-    display:flex;gap:18px;
-  }
-  .line-card{
-    flex:1;height:252px;background:var(--surface);
-    border:1px solid var(--line);border-top:2px solid var(--red);
-    padding:24px 24px 22px;display:flex;flex-direction:column;
-  }
-  .line-card .tag{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
-  .line-card .name{
-    margin-top:38px;font-family:var(--song);font-weight:700;font-size:25px;
-    line-height:1.35;letter-spacing:.01em;color:var(--ink);
-  }
-  .line-card .desc{
-    margin-top:auto;font-family:var(--sans);font-size:14px;line-height:1.75;
-    color:var(--dim);letter-spacing:.01em;
-  }
-  .p04 .foot-line{position:absolute;left:60px;right:60px;top:522px;border-top:1px solid var(--line)}
-  .p04 .conclusion{
-    position:absolute;left:60px;top:548px;
-    font-family:var(--song);font-size:20px;line-height:1.6;color:var(--ink);letter-spacing:.02em;
-  }
-
-  /* —— 05 / 06 / 07 左分点清单 + 右实景截图 —— */
-  .list-stage .rule{position:absolute;left:60px;top:94px}
-  .list-stage .title{position:absolute;left:60px;top:116px;font-size:44px;line-height:1.25}
-  .list-stage .lead{
-    position:absolute;left:60px;top:174px;
-    font-family:var(--sans);font-size:16px;line-height:1.4;color:var(--dim);letter-spacing:.02em;
-  }
-  .feature-list{position:absolute;left:60px;top:218px;width:520px}
-  .feature-list .item{
-    position:relative;height:70px;padding-left:50px;
-    border-top:1px solid var(--line);
-  }
-  .feature-list .idx{
-    position:absolute;left:0;top:15px;
-    font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--red);
-  }
-  .feature-list .name{
-    position:absolute;left:50px;right:0;top:11px;
-    font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.4;
-    color:var(--ink);letter-spacing:.01em;white-space:nowrap;
-  }
-  .feature-list .desc{
-    position:absolute;left:50px;right:0;top:42px;
-    font-family:var(--sans);font-size:13px;line-height:1.35;
-    color:var(--muted);letter-spacing:.01em;white-space:nowrap;
-  }
-  .p05 .caption, .p06 .caption, .p07 .caption{
-    position:absolute;right:60px;top:88px;
-    font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted);
-  }
-  .phone-frame{
-    position:absolute;right:60px;top:112px;width:268px;height:548px;
-    background:var(--surface);border:1px solid var(--line);border-radius:26px;
-    padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);
-  }
-  .phone-frame img{
-    width:240px;height:520px;border-radius:13px;object-fit:contain;display:block;background:var(--surface);
-  }
-  .desktop-frame{
-    position:absolute;right:60px;top:150px;width:596px;height:378px;
-    background:var(--surface);border:1px solid var(--line);border-radius:12px;
-    padding:10px;box-shadow:0 26px 70px rgba(0,0,0,.5);
-  }
-  .desktop-frame img{width:574px;height:358.75px;border-radius:6px;object-fit:contain;display:block;background:var(--surface)}
-  .p07 .desk-note{
-    position:absolute;right:60px;top:546px;width:596px;text-align:right;
-    font:400 12px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted);
-  }
-
-  /* —— 08 RSI 自进化 —— */
-  .p08 .rule{position:absolute;left:60px;top:86px}
-  .p08 .title{position:absolute;left:60px;top:108px;font-size:48px;line-height:1.2}
-  .p08 .subtitle{
-    position:absolute;left:60px;top:170px;
-    font-family:var(--sans);font-size:17px;line-height:1.4;color:var(--dim);letter-spacing:.04em;
-  }
-  .p08 .subtitle .hl{color:var(--red);font-weight:600}
-  .cal-stage{
-    position:absolute;left:150px;top:214px;width:980px;height:360px;
-    background:var(--surface);border:1px solid var(--line);border-radius:24px;
-    box-shadow:0 24px 70px rgba(0,0,0,.45);
-  }
-  .cal-old{position:absolute;left:70px;top:62px}
-  .cal-old .label{font:400 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
-  .cal-old .num{
-    margin-top:16px;font-family:var(--serif);font-weight:400;font-size:100px;line-height:1;
-    letter-spacing:-.02em;color:#5E5B55;
-  }
-  .cal-curve{position:absolute;left:280px;top:66px;width:350px;height:230px;overflow:visible}
-  .cal-main{position:absolute;right:60px;top:60px;text-align:right}
-  .cal-main .label{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
-  .cal-main .num{
-    margin-top:16px;font-family:var(--serif);font-weight:600;font-size:150px;line-height:1;
-    letter-spacing:-.025em;color:var(--red);
-  }
-  .cal-note{
-    position:absolute;left:60px;bottom:28px;
-    font:400 13px/1.3 var(--mono);letter-spacing:.02em;color:var(--muted);
-  }
-
-  /* —— 09 试点 —— */
-  .p09 .rule{position:absolute;left:60px;top:88px}
-  .p09 .title{position:absolute;left:60px;top:110px;font-size:50px;line-height:1.2}
-  .p09 .hotel{
-    position:absolute;left:60px;top:238px;
-    font-family:var(--sans);font-size:20px;line-height:1.4;color:var(--dim);letter-spacing:.02em;
-  }
-  .p09 .big{position:absolute;left:60px;top:270px;display:flex;align-items:baseline}
-  .p09 .big .num{
-    font-family:var(--serif);font-weight:600;font-size:130px;line-height:1;letter-spacing:-.03em;color:var(--ink);
-  }
-  .p09 .big .unit{margin-left:14px;font-family:var(--sans);font-size:22px;line-height:1;color:var(--muted)}
-  .p09 .locale{
-    position:absolute;left:60px;top:418px;
-    font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--muted);letter-spacing:.04em;
-  }
-  .pilot-list{position:absolute;left:600px;right:60px;top:96px}
-  .pilot-row{padding:12px 0 14px;border-top:1px solid var(--line)}
-  .pilot-row .k{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
-  .pilot-row .v{
-    margin-top:10px;font-family:var(--sans);font-size:20px;line-height:1.35;color:var(--ink);letter-spacing:.01em;
-  }
-  .pilot-row .v.mono{font-family:var(--mono);font-size:17px;letter-spacing:.01em}
-  .p09 .closing{
-    position:absolute;left:60px;top:570px;display:flex;align-items:center;gap:18px;
-  }
-  .p09 .closing .bar{width:2px;height:26px;background:var(--red)}
-  .p09 .closing .text{
-    font-family:var(--song);font-size:22px;line-height:1.5;color:var(--ink);letter-spacing:.02em;
-  }
-  .qr-row{display:flex;gap:20px}
-  .qr-card{
-    width:150px;height:222px;background:#FFFFFF;border-radius:14px;
-    padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;
-    box-shadow:0 18px 40px rgba(0,0,0,.45);
-  }
-
-  /* —— 10 公司与联系 —— */
-  .p10 .rule{position:absolute;left:60px;top:128px}
-  .p10 .brand{
-    position:absolute;left:60px;top:162px;
-    font-family:var(--song);font-weight:700;font-size:44px;line-height:1.25;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
-  }
-  .p10 .legal{
-    position:absolute;left:60px;top:226px;
-    font:400 13px/1 var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap;
-  }
-  .p10 .pitch{
-    position:absolute;left:60px;top:292px;width:580px;
-    font-family:var(--song);font-weight:700;font-size:28px;line-height:1.45;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
-  }
-  .p10 .phil{
-    position:absolute;left:60px;top:350px;width:540px;
-    font-family:var(--sans);font-size:16px;line-height:1.85;color:var(--dim);letter-spacing:.01em;
-  }
-  .p10 .qr-side{position:absolute;right:60px;top:230px;display:flex;flex-direction:row;gap:36px;align-items:flex-start}
-  .p10 .qr-item{display:flex;flex-direction:column;align-items:center;gap:14px}
-  .p10 .qr-box{width:196px;height:196px;background:#FFFFFF;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .p10 .qr-box img{width:100%;height:100%;object-fit:contain;display:block}
-  .p10 .qr-label{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
-
-  /* —— 屏幕放映 —— */
-  #hint{
-    position:fixed;right:22px;bottom:18px;z-index:10;
-    font:400 11px/1 var(--mono);letter-spacing:.04em;color:rgba(201,196,182,.62);
-    transition:opacity .5s ease;pointer-events:none;user-select:none;
-  }
-  #hint.gone{opacity:0}
-
-  @media screen{
-    body:not(.export):not(.asset-wordmark){
-      min-height:100vh;display:grid;place-items:center;background:#050505;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hotile AI · 路演 PPT 预览</title>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #141416;
+      --surface-hover: #1C1C20;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #F2EFE8;
+      --muted: #9E9EA8;
+      --accent: #D41432;
+      --accent-hover: #E61E3E;
     }
-    body:not(.export):not(.asset-wordmark) .deck{transform:scale(var(--fit,1))}
-    body:not(.export):not(.asset-wordmark) .page{display:none;position:absolute;inset:0}
-    body:not(.export):not(.asset-wordmark) .page.active{display:block}
-    body:not(.export):not(.asset-wordmark) .page{box-shadow:0 30px 80px rgba(0,0,0,.6)}
-    body.export{background:#0A0A0A;overflow:visible}
-    body.export .deck{width:1280px;height:auto;transform:none}
-    body.export .page{display:block;box-shadow:none}
-    body.export #hint{display:none}
-  }
 
-  @media print{
-    html,body{background:#0A0A0A;overflow:visible}
-    .deck{width:1280px;height:auto;transform:none!important;margin:0}
-    .page{display:block!important;box-shadow:none!important}
-    #hint{display:none!important}
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* 仅导出字标资产：透明底、只留 Hotile AI */
-  html.asset-wordmark,
-  body.asset-wordmark{background:transparent!important}
-  body.asset-wordmark .page{background:transparent!important}
-  body.asset-wordmark .hd,
-  body.asset-wordmark .site,
-  body.asset-wordmark .rule,
-  body.asset-wordmark .cn,
-  body.asset-wordmark #hint{display:none!important}
-  body.asset-wordmark .page{display:block!important;box-shadow:none!important}
-  body.asset-wordmark .deck{transform:none!important}
-</style>
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 52px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title .ai {
+      color: var(--accent);
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+      margin-left: 2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .counter strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-icon {
+      width: 32px;
+      padding: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Main Stage */
+    .stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 56px;
+      background: var(--bg);
+      user-select: none;
+    }
+
+    .slide-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0A0A0A;
+      display: block;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 56px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(20, 20, 22, 0.78);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      z-index: 10;
+    }
+
+    .nav-arrow:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-arrow:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+
+    .nav-prev { left: 12px; }
+    .nav-next { right: 12px; }
+
+    /* Bottom Thumbnail Strip */
+    .thumb-bar {
+      height: 92px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .thumb-bar::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .thumb-bar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+
+    .thumb-item {
+      position: relative;
+      flex: 0 0 auto;
+      width: 112px;
+      height: 63px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0A0A0A;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+      opacity: 0.62;
+    }
+
+    .thumb-item:hover {
+      opacity: 0.9;
+    }
+
+    .thumb-item.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-num {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: rgba(10, 10, 10, 0.82);
+      color: var(--text);
+    }
+
+    .thumb-item.active .thumb-num {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .btn-text-hide-sm {
+        display: none;
+      }
+
+      .stage-wrap {
+        padding: 10px 8px;
+      }
+
+      .nav-arrow {
+        width: 32px;
+        height: 44px;
+        background: rgba(20, 20, 22, 0.68);
+      }
+
+      .nav-prev { left: 6px; }
+      .nav-next { right: 6px; }
+
+      .thumb-bar {
+        height: 78px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .thumb-item {
+        width: 92px;
+        height: 52px;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="deck" id="deck">
-
-  <!-- 01 封面 -->
-  <section class="page cover active" data-page="1" aria-label="封面">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">01 / 10</span>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/alphafde-logo.jpeg" alt="AlphaFDE" />
+        <div class="brand-title">Hotile<span class="ai">AI</span></div>
+        <span class="brand-sub">AI-Native 酒店方案 · 路演演示</span>
+      </div>
+      <div class="controls">
+        <button class="btn btn-icon" id="btn-prev" type="button" aria-label="上一页" title="上一页 (←)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="counter" id="counter"><strong>01</strong> / 10</span>
+        <button class="btn btn-icon" id="btn-next" type="button" aria-label="下一页" title="下一页 (→)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="btn btn-icon" id="btn-fullscreen" type="button" aria-label="全屏" title="全屏 (F)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <a class="btn btn-primary" href="hotile-ai-pitch.pdf" download="Hotile-AI-路演PPT.pdf">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-text-hide-sm">下载 PDF</span>
+        </a>
+      </div>
     </header>
-    <div class="rule"></div>
-    <div class="wordmark">
-      <span class="hotile">Hotile</span>
-      <span class="ai">AI</span>
-    </div>
-    <div class="cn">AI-Native 酒店系统</div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
 
-  <!-- 02 调研 -->
-  <section class="page p02" data-page="2" aria-label="前期调研与行业洞察">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">02 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">先摸清酒店一线，再写第一行代码</h1>
-    <div class="lead">实地拆解西交利物浦国际会议中心（186 间房）与苏州、上海独立酒店一线流程，横向对比传统 PMS 与智能硬件方案。</div>
-    <div class="research-cards">
-      <div class="research-card">
-        <div class="big"><span class="num">186</span><span class="unit">间房</span></div>
-        <div class="name">会议型酒店峰谷波动大、耗品 SKU 多</div>
-        <div class="desc">保洁靠手记易漏账，<br>月底才知亏损。</div>
+    <main class="stage-wrap" id="stage-wrap">
+      <button class="nav-arrow nav-prev" id="stage-prev" type="button" aria-label="上一页">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="slide-frame">
+        <img class="slide-img" id="stage-img" src="slides-webp/slide-01.webp" alt="第 1 页" decoding="async" />
       </div>
-      <div class="research-card">
-        <div class="big"><span class="num">0</span><span class="unit">硬件改造</span></div>
-        <div class="name">独立酒店改不动传统 PMS</div>
-        <div class="desc">不愿铺设高价传感器，<br>必须零硬件即插即用。</div>
-      </div>
-      <div class="research-card">
-        <div class="big"><span class="word">房内体验盲区</span></div>
-        <div class="name">缺一个房内直达入口</div>
-        <div class="desc">加领备品、免打扰、环境小问题<br>易拖成前台催单与公网差评。</div>
-      </div>
-    </div>
-    <div class="foot-line"></div>
-    <div class="conclusion">
-      <span class="bar"></span>
-      <span class="text">唯一可行解：围绕真实门店流程定制 AI-Native FDE 解决方案。</span>
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      <button class="nav-arrow nav-next" id="stage-next" type="button" aria-label="下一页">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </main>
 
-  <!-- 03 三层架构 -->
-  <section class="page p03" data-page="3" aria-label="方案设计与系统架构">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">03 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">不改 PMS 的三层架构与轻量化技术栈</h1>
-    <div class="arch-flow">数据上行 · 实时下行</div>
-    <div class="arch-stack">
-      <div class="arch-layer">
-        <div class="tag">
-          <span class="no">01</span>
-          <span class="nm">现场采集层</span>
-          <span class="en">CAPTURE</span>
-        </div>
-        <div class="parts">
-          <div class="arch-part"><span class="nm">保洁拍记手机端 <em>/staff</em></span><span class="ds">拍照即识别</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">住客扫码礼宾端 <em>/guest</em></span><span class="ds">扫码即用，免下载</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">口令 / 手动降级兜底</span><span class="ds">断网也能记</span></div>
-        </div>
-      </div>
-      <div class="arch-layer">
-        <div class="tag">
-          <span class="no">02</span>
-          <span class="nm">AI 决策与自校准层</span>
-          <span class="en">DECIDE</span>
-        </div>
-        <div class="parts">
-          <div class="arch-part hot"><span class="nm">多模态视觉大模型</span><span class="ds">逐格识别</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">本地房型 / 光线先验</span><span class="ds">按店学，越用越准</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">全渠道口碑雷达</span><span class="ds">差评苗头早发现</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part hot"><span class="nm">RSI 自进化引擎</span><span class="ds">一次纠偏全店生效</span></div>
-        </div>
-      </div>
-      <div class="arch-layer">
-        <div class="tag">
-          <span class="no">03</span>
-          <span class="nm">实时账本与底座层</span>
-          <span class="en">LEDGER</span>
-        </div>
-        <div class="parts">
-          <div class="arch-part"><span class="nm">Node.js v24</span><span class="ds">单进程起步</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">SQLite 单房 / 批次账本</span><span class="ds">装在自己服务器</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">SSE 多端毫秒级联动</span><span class="ds">一单全端可见</span></div>
-          <span class="plus">+</span>
-          <div class="arch-part"><span class="nm">路演遥控 <em>/demo</em></span><span class="ds">现场一键演示</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="stack-line"></div>
-    <div class="stack-tags">
-      <span class="lbl">技术栈</span>
-      <span class="chip">Node.js 24</span>
-      <span class="chip">SQLite</span>
-      <span class="chip">多模态视觉大模型</span>
-      <span class="chip">SSE 实时流</span>
-      <span class="chip">Playwright</span>
-      <span class="chip">HyperFrames</span>
-      <span class="note">0 外部重型依赖</span>
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+    <nav class="thumb-bar" id="thumb-bar" aria-label="幻灯片缩略图"></nav>
+  </div>
 
-  <!-- 04 一条线 -->
-  <section class="page p04" data-page="4" aria-label="一条线四段">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">04 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">一条线，四段</h1>
-    <div class="line-cards">
-      <div class="line-card">
-        <div class="tag">01</div>
-        <div class="name">拍托盘入账</div>
-        <div class="desc">保洁拍一张，七格缺项当场成单。</div>
-      </div>
-      <div class="line-card">
-        <div class="tag">02</div>
-        <div class="name">房内礼宾防线</div>
-        <div class="desc">住客在房里说一声，小事不出房门。</div>
-      </div>
-      <div class="line-card">
-        <div class="tag">03</div>
-        <div class="name">实时成本账本</div>
-        <div class="desc">每间房花在哪，当天记清。</div>
-      </div>
-      <div class="line-card">
-        <div class="tag">04</div>
-        <div class="name">RSI 越用越准</div>
-        <div class="desc">一次人工纠偏，全店跟着变准。</div>
-      </div>
-    </div>
-    <div class="foot-line"></div>
-    <div class="conclusion">从一次快门，到整间店的小账，都在这条线上。</div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+  <script>
+    (function () {
+      const TOTAL = 10;
+      const slides = Array.from({ length: TOTAL }, (_, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        return `slides-webp/slide-${num}.webp`;
+      });
 
-  <!-- 05 拍托盘 -->
-  <section class="page list-stage p05" data-page="5" aria-label="一线拍记端">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">05 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">拍托盘，自动入账</h1>
-    <div class="lead">保洁对托盘拍一张，缺什么、少几件，当场记进这间房的账。</div>
-    <div class="feature-list">
-      <div class="item"><span class="idx">01</span><div class="name">视觉识别 7 格托盘备品</div><div class="desc">支持多房型先验</div></div>
-      <div class="item"><span class="idx">02</span><div class="name">高置信项自动折叠</div><div class="desc">反光格二选一，一键纠偏</div></div>
-      <div class="item"><span class="idx">03</span><div class="name">一键入账关联房号与单价</div><div class="desc">实时扣减对应批次库存</div></div>
-      <div class="item"><span class="idx">04</span><div class="name">口令语音兜底输入</div><div class="desc">复合补录、断网手动勾选</div></div>
-      <div class="item"><span class="idx">05</span><div class="name">人工纠偏回写光线权重</div><div class="desc">持续抬高免打扰直通率</div></div>
-      <div class="item"><span class="idx">06</span><div class="name">当班楼层战绩与入账凭证</div><div class="desc">每单实时回执</div></div>
-    </div>
-    <span class="caption">实拍 · 1106 房</span>
-    <div class="phone-frame">
-      <img src="assets/shots/staff-1106-ai-390.png" alt="一线拍记端托盘识别实拍">
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      const stageImg = document.getElementById('stage-img');
+      const counter = document.getElementById('counter');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const stagePrev = document.getElementById('stage-prev');
+      const stageNext = document.getElementById('stage-next');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const thumbBar = document.getElementById('thumb-bar');
+      const stageWrap = document.getElementById('stage-wrap');
 
-  <!-- 06 差评不出房门 -->
-  <section class="page list-stage p06" data-page="6" aria-label="住客礼宾端">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">06 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">差评不出房门</h1>
-    <div class="lead">住客在房里说一声缺牙刷，补换单直接落到对应的人。</div>
-    <div class="feature-list">
-      <div class="item"><span class="idx">01</span><div class="name">扫码即用，免下载</div><div class="desc">自动绑定当前房号与房型配比</div></div>
-      <div class="item"><span class="idx">02</span><div class="name">6 类高频备品一键加领</div><div class="desc">3 秒直连楼层补给</div></div>
-      <div class="item"><span class="idx">03</span><div class="name">环保续住免换洗一键开关</div><div class="desc">实时核算节能积分与省耗</div></div>
-      <div class="item"><span class="idx">04</span><div class="name">8 类高频诉求房内自闭环</div><div class="desc">潜在问题不过夜、不外溢差评</div></div>
-      <div class="item"><span class="idx">05</span><div class="name">三段式实时履约追踪</div><div class="desc">待派单 → 派送中 → 已放门口</div></div>
-      <div class="item"><span class="idx">06</span><div class="name">内置周边向导问答</div><div class="desc">房内一站式响应</div></div>
-    </div>
-    <span class="caption">实拍 · 1208 房</span>
-    <div class="phone-frame">
-      <img src="assets/shots/guest-progress-390.png" alt="住客礼宾端补换进度实拍">
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      const preloaded = new Set();
+      function preload(index) {
+        if (index < 0 || index >= TOTAL || preloaded.has(index)) return;
+        preloaded.add(index);
+        const img = new Image();
+        img.src = slides[index];
+      }
 
-  <!-- 07 全局账本 -->
-  <section class="page list-stage p07" data-page="7" aria-label="店长全局账本与口碑雷达">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">07 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">店长一屏看清每一间房的账</h1>
-    <div class="lead">成本、库存、口碑、自校准、路演联动，一屏管完。</div>
-    <div class="feature-list">
-      <div class="item"><span class="idx">01</span><div class="name">经营总览与试算</div><div class="desc">单房成本、总耗、覆盖率实时算</div></div>
-      <div class="item"><span class="idx">02</span><div class="name">拍记流水复核</div><div class="desc">逐格置信度与纠偏差额全程留痕</div></div>
-      <div class="item"><span class="idx">03</span><div class="name">楼层补货与批次锁</div><div class="desc">临期优先消耗，可锁批与新批入库</div></div>
-      <div class="item"><span class="idx">04</span><div class="name">全渠道口碑雷达</div><div class="desc">多平台舆情聚合、敏感词下钻拦截</div></div>
-      <div class="item"><span class="idx">05</span><div class="name">自校准进化中心</div><div class="desc">64% → 91% 曲线，一键采纳建议</div></div>
-      <div class="item"><span class="idx">06</span><div class="name">分端路演遥控</div><div class="desc">8 套实战场景联动全端、财务 CSV 回流</div></div>
-    </div>
-    <span class="caption">实拍 · 1440 × 900</span>
-    <div class="desktop-frame">
-      <img src="assets/shots/desktop-radar-1440.png" alt="店长端口碑雷达与成本账本实拍">
-    </div>
-    <div class="desk-note">趋势雷达 · 全渠道口碑<br>同屏切总览、流水、补货、RSI</div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      const thumbs = slides.map((src, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb-item';
+        btn.setAttribute('aria-label', `第 ${i + 1} 页`);
+        btn.dataset.index = String(i);
+        btn.innerHTML = `<img src="${src}" alt="第 ${i + 1} 页缩略图" loading="${i < 5 ? 'eager' : 'lazy'}" decoding="async" /><span class="thumb-num">${String(i + 1).padStart(2, '0')}</span>`;
+        btn.addEventListener('click', () => goTo(i));
+        thumbBar.appendChild(btn);
+        return btn;
+      });
 
-  <!-- 08 RSI 自进化 -->
-  <section class="page p08" data-page="8" aria-label="RSI 自进化闭环">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">08 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">越用越准 · RSI 自进化闭环</h1>
-    <div class="subtitle"><span class="hl">RSI 自进化</span> · 自我改进 · 自我迭代</div>
-    <div class="cal-stage">
-      <div class="cal-old">
-        <div class="label">学习前</div>
-        <div class="num">64%</div>
-      </div>
-      <svg class="cal-curve" viewBox="0 0 350 230" aria-hidden="true">
-        <defs>
-          <linearGradient id="cal-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#D41432" stop-opacity="0.16"/>
-            <stop offset="1" stop-color="#D41432" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M10 124 C 120 124, 230 60, 344 44 L 344 226 L 10 226 Z" fill="url(#cal-area)"/>
-        <path d="M10 124 C 120 124, 230 60, 344 44" fill="none" stroke="#D41432" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="10" cy="124" r="3.2" fill="#8E8A80"/>
-        <circle cx="344" cy="44" r="5" fill="#D41432"/>
-      </svg>
-      <div class="cal-main">
-        <div class="label">免人工直通率</div>
-        <div class="num">91%</div>
-      </div>
-      <div class="cal-note">1208 房反光样本 · 人工纠偏自动沉淀为房型先验，系统持续自我迭代</div>
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      let current = 0;
 
-  <!-- 09 试点 -->
-  <section class="page p09" data-page="9" aria-label="首站试点与开源展示">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">09 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="title">首站试点，即装即跑</h1>
-    <div class="hotel">西交利物浦国际会议中心</div>
-    <div class="big"><span class="num">186</span><span class="unit">间房</span></div>
-    <div class="locale">首站 · 苏州独墅湖畔</div>
-    <div class="pilot-list">
-      <div class="pilot-row">
-        <div class="k">首站计划</div>
-        <div class="v">1 层 · 20 间房 · 4 周试点</div>
-      </div>
-      <div class="pilot-row">
-        <div class="k">落地方式</div>
-        <div class="v">零硬件投入 · 按店定制</div>
-      </div>
-      <div class="pilot-row">
-        <div class="k">公开方案与演示仓</div>
-        <div class="v mono">github.com/AlphaFDE/hotile-ai</div>
-      </div>
-      <div class="pilot-row">
-        <div class="k">在线版 PPT</div>
-        <div class="v mono">alphafde.github.io/hotile-ai</div>
-      </div>
-    </div>
-    <div class="closing">
-      <span class="bar"></span>
-      <span class="text">先让一层楼跑起来，再谈整间店。</span>
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      function parseHash() {
+        const m = location.hash.match(/^#(\d+)$/);
+        if (!m) return 0;
+        const n = parseInt(m[1], 10);
+        if (Number.isNaN(n)) return 0;
+        return Math.min(Math.max(n - 1, 0), TOTAL - 1);
+      }
 
-  <!-- 10 AlphaFDE 公司介绍与双码 -->
-  <section class="page p10" data-page="10" aria-label="AlphaFDE 公司介绍与联系">
-    <header class="hd">
-      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
-      <span class="pg">10 / 10</span>
-    </header>
-    <div class="rule"></div>
-    <h1 class="brand">阿尔法前沿部署 · AlphaFDE</h1>
-    <div class="legal">杭州出片喵科技有限公司</div>
-    <div class="pitch">具有顶尖品味与格调的 AI 落地团队</div>
-    <div class="phil">核心关注判断力、决策力、品味与审美；不堆砌概念，只交付真正值得长期运行的业务系统。</div>
-    <div class="qr-row qr-side">
-      <div class="qr-item">
-        <div class="qr-box"><img src="assets/ppt-qr.png" alt="Hotile AI 方案与在线 PPT"></div>
-        <div class="qr-label">方案与在线 PPT</div>
-      </div>
-      <div class="qr-item">
-        <div class="qr-box"><img src="assets/personal-qr.png" alt="个人微信联系"></div>
-        <div class="qr-label">个人微信联系</div>
-      </div>
-    </div>
-    <div class="site">AlphaFDE.cn</div>
-  </section>
+      function goTo(index, syncHash = true) {
+        const next = Math.min(Math.max(index, 0), TOTAL - 1);
+        current = next;
+        stageImg.src = slides[next];
+        stageImg.alt = `第 ${next + 1} 页`;
+        counter.innerHTML = `<strong>${String(next + 1).padStart(2, '0')}</strong> / ${TOTAL}`;
 
-</main>
-<div id="hint">← → 空格翻页 · F 全屏</div>
+        const atStart = next === 0;
+        const atEnd = next === TOTAL - 1;
+        btnPrev.disabled = atStart;
+        stagePrev.disabled = atStart;
+        btnNext.disabled = atEnd;
+        stageNext.disabled = atEnd;
 
-<script>
-(() => {
-  const params = new URLSearchParams(location.search);
-  const pages = Array.from(document.querySelectorAll('.page'));
-  const deck = document.getElementById('deck');
-  const hint = document.getElementById('hint');
-  const body = document.body;
+        thumbs.forEach((el, idx) => {
+          el.classList.toggle('active', idx === next);
+        });
+        thumbs[next].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
 
-  if (params.has('export')) body.classList.add('export');
-  if (params.get('asset') === 'wordmark') {
-    document.documentElement.classList.add('asset-wordmark');
-    body.classList.add('asset-wordmark');
-    body.classList.add('export');
-  }
+        if (syncHash) {
+          const targetHash = `#${next + 1}`;
+          if (location.hash !== targetHash) {
+            history.replaceState(null, '', targetHash);
+          }
+        }
 
-  let index = 0;
-  const wanted = Number(params.get('page'));
-  if (Number.isFinite(wanted) && wanted >= 1 && wanted <= pages.length) index = wanted - 1;
+        preload(next - 1);
+        preload(next + 1);
+        preload(next + 2);
+      }
 
-  function show(next) {
-    index = (next + pages.length) % pages.length;
-    pages.forEach((page, i) => page.classList.toggle('active', i === index));
-    if (location.hash !== '#' + (index + 1)) {
-      history.replaceState(null, '', '#' + (index + 1));
-    }
-  }
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      stagePrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      stageNext.addEventListener('click', () => goTo(current + 1));
 
-  function fit() {
-    if (body.classList.contains('export')) return;
-    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    deck.style.setProperty('--fit', String(Math.max(0.2, scale)));
-    deck.style.transform = 'scale(' + Math.max(0.2, scale) + ')';
-  }
+      btnFullscreen.addEventListener('click', () => {
+        const el = document.documentElement;
+        if (!document.fullscreenElement) {
+          el.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
 
-  function fullscreen() {
-    if (document.fullscreenElement) {
-      document.exitFullscreen?.();
-    } else {
-      document.documentElement.requestFullscreen?.();
-    }
-  }
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(TOTAL - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          btnFullscreen.click();
+        }
+      });
 
-  window.addEventListener('keydown', (event) => {
-    const key = event.key;
-    if (key === 'ArrowRight' || key === 'ArrowDown' || key === ' ' || key === 'PageDown') {
-      event.preventDefault(); show(index + 1);
-    } else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') {
-      event.preventDefault(); show(index - 1);
-    } else if (key === 'Home') {
-      event.preventDefault(); show(0);
-    } else if (key === 'End') {
-      event.preventDefault(); show(pages.length - 1);
-    } else if (key === 'f' || key === 'F') {
-      event.preventDefault(); fullscreen();
-    }
-  });
+      let touchX = null;
+      stageWrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchX = e.touches[0].clientX;
+      }, { passive: true });
 
-  window.addEventListener('resize', fit);
-  window.addEventListener('hashchange', () => {
-    const n = Number(location.hash.replace('#', ''));
-    if (Number.isFinite(n) && n >= 1 && n <= pages.length) show(n - 1);
-  });
+      stageWrap.addEventListener('touchend', (e) => {
+        if (touchX === null || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
 
-  fit();
-  show(index);
-  if (!body.classList.contains('export')) {
-    setTimeout(() => hint.classList.add('gone'), 3200);
-  }
-})();
-</script>
+      window.addEventListener('hashchange', () => goTo(parseHash(), false));
+      goTo(parseHash(), true);
+    })();
+  </script>
 </body>
 </html>
