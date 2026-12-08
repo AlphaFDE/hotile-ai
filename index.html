@@ -370,7 +370,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <div class="slide-frame">
-        <img class="slide-img" id="stage-img" src="slides-webp/slide-01.webp?v=2" alt="第 1 页" decoding="async" />
+        <img class="slide-img" id="stage-img" src="slides-webp/slide-01.webp?v=3" alt="第 1 页" decoding="async" />
       </div>
       <button class="nav-arrow nav-next" id="stage-next" type="button" aria-label="下一页">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -385,7 +385,7 @@
       const TOTAL = 10;
       const slides = Array.from({ length: TOTAL }, (_, i) => {
         const num = String(i + 1).padStart(2, '0');
-        return `slides-webp/slide-${num}.webp?v=2`;
+        return `slides-webp/slide-${num}.webp?v=3`;
       });
 
       const stageImg = document.getElementById('stage-img');
