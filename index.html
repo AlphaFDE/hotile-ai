@@ -366,40 +366,29 @@
     box-shadow:0 18px 40px rgba(0,0,0,.45);
   }
 
-  /* —— 10 公司与团队 —— */
-  .p10 .rule{position:absolute;left:60px;top:86px}
+  /* —— 10 公司与联系 —— */
+  .p10 .rule{position:absolute;left:60px;top:128px}
   .p10 .brand{
-    position:absolute;left:60px;top:108px;
-    font-family:var(--song);font-weight:700;font-size:38px;line-height:1.25;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
+    position:absolute;left:60px;top:162px;
+    font-family:var(--song);font-weight:700;font-size:44px;line-height:1.25;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
   }
   .p10 .legal{
-    position:absolute;left:60px;top:160px;
-    font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap;
+    position:absolute;left:60px;top:226px;
+    font:400 13px/1 var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap;
   }
   .p10 .pitch{
-    position:absolute;left:60px;top:200px;width:540px;
-    font-family:var(--song);font-weight:700;font-size:25px;line-height:1.45;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
+    position:absolute;left:60px;top:292px;width:580px;
+    font-family:var(--song);font-weight:700;font-size:28px;line-height:1.45;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
   }
   .p10 .phil{
-    position:absolute;left:60px;top:246px;width:540px;
-    font-family:var(--sans);font-size:14px;line-height:1.75;color:var(--dim);letter-spacing:.01em;
+    position:absolute;left:60px;top:350px;width:540px;
+    font-family:var(--sans);font-size:16px;line-height:1.85;color:var(--dim);letter-spacing:.01em;
   }
-  .team-list{position:absolute;left:60px;right:60px;top:302px;display:flex;gap:18px;align-items:flex-start}
-  .team-card{
-    flex:1;height:214px;background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--red);
-    padding:22px 24px 20px;display:flex;flex-direction:column;
-  }
-  .team-list.left{right:474px}
-  .team-card .who{display:flex;align-items:baseline;gap:12px}
-  .team-card .nm{font-family:var(--song);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink);white-space:nowrap}
-  .team-card .role{font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--red);white-space:nowrap}
-  .team-card .title{margin-top:14px;font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.4;color:var(--dim);white-space:nowrap}
-  .team-card .desc{margin-top:auto;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--muted)}
-  .p10 .qr-side{position:absolute;right:60px;top:186px;width:170px;overflow:visible;display:flex;flex-direction:column;gap:12px;align-items:center}
-  .p10 .qr-side .qr-card{flex:none;width:170px;height:252px;padding:18px 14px 14px}
-  .p10 .qr-side .qr-card .qr-img{width:142px;height:142px}
-  .p10 .qr-side .qr-t{margin-top:auto;font-size:13px;white-space:nowrap;color:#1D1D1F;font-weight:600}
-  .p10 .qr-side .qr-s{margin-top:5px;font:400 11px/1.3 var(--mono);color:#52525B;white-space:nowrap}
+  .p10 .qr-side{position:absolute;right:60px;top:230px;display:flex;flex-direction:row;gap:36px;align-items:flex-start}
+  .p10 .qr-item{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .p10 .qr-box{width:196px;height:196px;background:#FFFFFF;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .p10 .qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+  .p10 .qr-label{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:.04em;white-space:nowrap}
 
   /* —— 屏幕放映 —— */
   #hint{
@@ -745,8 +734,8 @@
     <div class="site">AlphaFDE.cn</div>
   </section>
 
-  <!-- 10 公司与团队 -->
-  <section class="page p10" data-page="10" aria-label="AlphaFDE 公司与团队">
+  <!-- 10 AlphaFDE 公司介绍与双码 -->
+  <section class="page p10" data-page="10" aria-label="AlphaFDE 公司介绍与联系">
     <header class="hd">
       <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
       <span class="pg">10 / 10</span>
@@ -756,28 +745,14 @@
     <div class="legal">杭州出片喵科技有限公司</div>
     <div class="pitch">具有顶尖品味与格调的 AI 落地团队</div>
     <div class="phil">核心关注判断力、决策力、品味与审美；不堆砌概念，只交付真正值得长期运行的业务系统。</div>
-    <div class="team-list left">
-      <div class="team-card">
-        <div class="who"><span class="nm">AlphaFDE-小腾</span><span class="role">全栈 AI 工程师</span></div>
-        <div class="title">湖州黑客松总冠军 &amp; 最佳需求洞察奖</div>
-        <div class="desc">把说不清、接不上的流程，拆成能落地的小步骤，做成每天愿意用的系统。</div>
+    <div class="qr-row qr-side">
+      <div class="qr-item">
+        <div class="qr-box"><img src="assets/ppt-qr.png" alt="Hotile AI 方案与在线 PPT"></div>
+        <div class="qr-label">方案与在线 PPT</div>
       </div>
-      <div class="team-card">
-        <div class="who"><span class="nm">Wick</span><span class="role">跨境与产品负责人</span></div>
-        <div class="title">前阿里云资深交互设计</div>
-        <div class="desc">把复杂技术做成一看就会用的工具，跑通海外内容与投放的增长链路。</div>
-      </div>
-    </div>
-    <div class="qr-row qr-side stacked">
-      <div class="qr-card">
-        <img class="qr-img" src="assets/consultation-qr.jpg" alt="AlphaFDE 微信咨询二维码">
-        <div class="qr-t">AlphaFDE 微信咨询</div>
-        <div class="qr-s">加微信聊聊</div>
-      </div>
-      <div class="qr-card">
-        <img class="qr-img" src="assets/ppt-qr.png" alt="在线版 PPT 二维码">
-        <div class="qr-t">扫码查看 · 在线版 PPT</div>
-        <div class="qr-s">扫码查看</div>
+      <div class="qr-item">
+        <div class="qr-box"><img src="assets/personal-qr.png" alt="个人微信联系"></div>
+        <div class="qr-label">个人微信联系</div>
       </div>
     </div>
     <div class="site">AlphaFDE.cn</div>
