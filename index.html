@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotile AI · 2 分钟路演</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+
+  /* —— alphaGTM 黑 —— */
+  :root{
+    --canvas:#0A0A0A;
+    --surface:#141416;
+    --ink:#F2EFE8;
+    --dim:#C9C4B6;
+    --muted:#8E8A80;
+    --line:rgba(242,239,232,0.14);
+    --red:#D41432;
+    --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --song:"Songti SC","Noto Serif SC","STSongti-SC-Regular",serif;
+    --sans:"PingFang SC","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono",Menlo,monospace;
+  }
+
+  @font-face{
+    font-family:"Pinyon Script";
+    src:url("assets/fonts/PinyonScript.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    src:url("assets/fonts/source-serif-4-v15-latin-regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    src:url("assets/fonts/source-serif-4-v15-latin-600.woff2") format("woff2");
+    font-weight:600;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Source Serif 4";
+    src:url("assets/fonts/source-serif-4-v15-latin-italic.woff2") format("woff2");
+    font-weight:400;font-style:italic;font-display:block;
+  }
+  @font-face{
+    font-family:"JetBrains Mono";
+    src:url("assets/fonts/jetbrains-mono-v24-latin-regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"JetBrains Mono";
+    src:url("assets/fonts/jetbrains-mono-v24-latin-500.woff2") format("woff2");
+    font-weight:500;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"JetBrains Mono";
+    src:url("assets/fonts/jetbrains-mono-v24-latin-700.woff2") format("woff2");
+    font-weight:700;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Noto Serif SC";
+    src:url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Noto Serif SC";
+    src:url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
+    font-weight:700;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Songti SC";
+    src:local("Songti SC Regular"),local("STSongti-SC-Regular"),
+        url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"Songti SC";
+    src:local("Songti SC Bold"),local("STSongti-SC-Bold"),
+        url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
+    font-weight:700;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"PingFang SC";
+    src:local("PingFang SC Regular"),local("PingFangSC-Regular"),
+        url("assets/fonts/NotoSerifSC-Regular.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:block;
+  }
+  @font-face{
+    font-family:"PingFang SC";
+    src:local("PingFang SC Semibold"),local("PingFangSC-Semibold"),
+        url("assets/fonts/NotoSerifSC-Bold.woff2") format("woff2");
+    font-weight:600;font-style:normal;font-display:block;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{
+    background:#050505;
+    -webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  body{font-family:var(--sans);color:var(--ink);overflow:hidden}
+  .deck{position:relative;width:1280px;height:720px;margin:0 auto;transform-origin:center center}
+
+  .page{
+    position:relative;width:1280px;height:720px;overflow:hidden;
+    background:var(--canvas);color:var(--ink);
+    page-break-after:always;break-after:page;
+  }
+  .page:last-child{page-break-after:auto;break-after:auto}
+
+  /* —— 固定落款 —— */
+  .hd{
+    position:absolute;left:60px;right:60px;top:40px;height:44px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{width:44px;height:44px;border-radius:10px;object-fit:cover;display:block}
+  .pg{font:400 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+  .site{
+    position:absolute;left:60px;bottom:30px;
+    font:400 14px/1 var(--mono);letter-spacing:.02em;color:var(--muted);
+  }
+  .cover .hd{height:88px}
+  .cover .logo{width:88px;height:88px;border-radius:18px}
+
+  .rule{width:44px;height:3px;background:var(--red);border-radius:1.5px}
+  .title{font-family:var(--song);font-weight:400;color:var(--ink);letter-spacing:.01em}
+
+  /* —— 01 封面 —— */
+  .cover .rule{position:absolute;left:120px;top:198px}
+  .wordmark{
+    position:absolute;left:120px;top:238px;
+    display:flex;align-items:baseline;
+  }
+  .wordmark .hotile{
+    font-family:"Pinyon Script",cursive;font-size:152px;line-height:1.3;
+    color:var(--red);padding-right:10px;white-space:nowrap;
+  }
+  .wordmark .ai{
+    font-family:var(--serif);font-style:italic;font-size:58px;line-height:1;
+    color:var(--ink);letter-spacing:-.01em;
+  }
+  .cover .cn{
+    position:absolute;left:124px;top:474px;
+    font-family:var(--song);font-size:32px;line-height:1.4;font-weight:400;
+    letter-spacing:.08em;color:var(--ink);
+  }
+
+  /* —— 02 问题 —— */
+  .p02 .rule{position:absolute;left:60px;top:146px}
+  .metrics{
+    position:absolute;left:60px;top:180px;right:60px;
+    display:flex;gap:72px;align-items:flex-end;
+  }
+  .metric{height:112px;display:flex;align-items:baseline;white-space:nowrap}
+  .metric .num{
+    font-family:var(--serif);font-weight:600;font-size:96px;line-height:1;
+    letter-spacing:-.03em;color:var(--ink);
+  }
+  .metric .unit{font-family:var(--sans);font-size:18px;line-height:1;color:var(--muted);margin-left:12px;letter-spacing:.02em}
+  .metric .word{
+    position:relative;top:28px;
+    font-family:var(--song);font-weight:700;font-size:62px;line-height:1;
+    letter-spacing:.01em;color:var(--ink);
+  }
+  .p02 .divider{position:absolute;left:60px;right:60px;top:330px;border-top:1px solid var(--line)}
+  .p02 .headline{
+    position:absolute;left:60px;top:362px;
+    font-family:var(--song);font-weight:700;font-size:42px;line-height:1.3;
+    letter-spacing:.01em;color:var(--ink);
+  }
+  .p02 .body{
+    position:absolute;left:60px;top:440px;width:960px;
+    font-family:var(--sans);font-size:17px;line-height:1.95;color:var(--dim);
+    letter-spacing:.01em;
+  }
+  .p02 .body p+p{margin-top:0}
+
+  /* —— 03 一条线 —— */
+  .p03 .rule{position:absolute;left:60px;top:94px}
+  .p03 .title{position:absolute;left:60px;top:116px;font-size:48px;line-height:1.2}
+  .line-cards{
+    position:absolute;left:60px;right:60px;top:210px;
+    display:flex;gap:18px;
+  }
+  .line-card{
+    flex:1;height:252px;background:var(--surface);
+    border:1px solid var(--line);border-top:2px solid var(--red);
+    padding:24px 24px 22px;display:flex;flex-direction:column;
+  }
+  .line-card .tag{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
+  .line-card .name{
+    margin-top:38px;font-family:var(--song);font-weight:700;font-size:25px;
+    line-height:1.35;letter-spacing:.01em;color:var(--ink);
+  }
+  .line-card .desc{
+    margin-top:auto;font-family:var(--sans);font-size:14px;line-height:1.75;
+    color:var(--dim);letter-spacing:.01em;
+  }
+  .p03 .foot-line{position:absolute;left:60px;right:60px;top:522px;border-top:1px solid var(--line)}
+  .p03 .conclusion{
+    position:absolute;left:60px;top:548px;
+    font-family:var(--song);font-size:20px;line-height:1.6;color:var(--ink);letter-spacing:.02em;
+  }
+
+  /* —— 04 / 05 / 06 左分点清单 + 右实景截图 —— */
+  .list-stage .rule{position:absolute;left:60px;top:94px}
+  .list-stage .title{position:absolute;left:60px;top:116px;font-size:44px;line-height:1.25}
+  .list-stage .lead{
+    position:absolute;left:60px;top:174px;
+    font-family:var(--sans);font-size:16px;line-height:1.4;color:var(--dim);letter-spacing:.02em;
+  }
+  .feature-list{position:absolute;left:60px;top:218px;width:520px}
+  .feature-list .item{
+    position:relative;height:70px;padding-left:50px;
+    border-top:1px solid var(--line);
+  }
+  .feature-list .idx{
+    position:absolute;left:0;top:15px;
+    font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--red);
+  }
+  .feature-list .name{
+    position:absolute;left:50px;right:0;top:11px;
+    font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.4;
+    color:var(--ink);letter-spacing:.01em;white-space:nowrap;
+  }
+  .feature-list .desc{
+    position:absolute;left:50px;right:0;top:42px;
+    font-family:var(--sans);font-size:13px;line-height:1.35;
+    color:var(--muted);letter-spacing:.01em;white-space:nowrap;
+  }
+  .p04 .caption, .p05 .caption{
+    position:absolute;right:60px;top:88px;
+    font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted);
+  }
+  .phone-frame{
+    position:absolute;right:60px;top:112px;width:268px;height:548px;
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .phone-frame img{
+    width:240px;height:520px;border-radius:13px;object-fit:contain;display:block;background:var(--surface);
+  }
+  .p06 .caption{
+    position:absolute;right:60px;top:88px;
+    font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--muted);
+  }
+  .desktop-frame{
+    position:absolute;right:60px;top:150px;width:596px;height:378px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:10px;box-shadow:0 26px 70px rgba(0,0,0,.5);
+  }
+  .desktop-frame img{width:574px;height:358.75px;border-radius:6px;object-fit:contain;display:block;background:var(--surface)}
+  .p06 .desk-note{
+    position:absolute;right:60px;top:546px;width:596px;text-align:right;
+    font:400 12px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted);
+  }
+
+  /* —— 07 自校准 —— */
+  .p07 .rule{position:absolute;left:60px;top:74px}
+  .p07 .title{position:absolute;left:60px;top:96px;font-size:52px;line-height:1.2}
+  .p07 .subtitle{
+    position:absolute;left:60px;top:160px;
+    font-family:var(--sans);font-size:17px;line-height:1.4;color:var(--dim);letter-spacing:.04em;
+  }
+  .cal-stage{
+    position:absolute;left:150px;top:205px;width:980px;height:360px;
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+  .cal-old{position:absolute;left:70px;top:62px}
+  .cal-old .label{font:400 12px/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .cal-old .num{
+    margin-top:16px;font-family:var(--serif);font-weight:400;font-size:100px;line-height:1;
+    letter-spacing:-.02em;color:#5E5B55;
+  }
+  .cal-curve{position:absolute;left:280px;top:66px;width:350px;height:230px;overflow:visible}
+  .cal-main{position:absolute;right:60px;top:60px;text-align:right}
+  .cal-main .label{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
+  .cal-main .num{
+    margin-top:16px;font-family:var(--serif);font-weight:600;font-size:150px;line-height:1;
+    letter-spacing:-.025em;color:var(--red);
+  }
+  .cal-note{
+    position:absolute;left:60px;bottom:28px;
+    font:400 13px/1.3 var(--mono);letter-spacing:.02em;color:var(--muted);
+  }
+
+  /* —— 08 试点 —— */
+  .p08 .rule{position:absolute;left:60px;top:88px}
+  .p08 .title{position:absolute;left:60px;top:110px;font-size:50px;line-height:1.2}
+  .p08 .hotel{
+    position:absolute;left:60px;top:238px;
+    font-family:var(--sans);font-size:20px;line-height:1.4;color:var(--dim);letter-spacing:.02em;
+  }
+  .p08 .big{position:absolute;left:60px;top:270px;display:flex;align-items:baseline}
+  .p08 .big .num{
+    font-family:var(--serif);font-weight:600;font-size:130px;line-height:1;letter-spacing:-.03em;color:var(--ink);
+  }
+  .p08 .big .unit{margin-left:14px;font-family:var(--sans);font-size:22px;line-height:1;color:var(--muted)}
+  .p08 .locale{
+    position:absolute;left:60px;top:418px;
+    font-family:var(--sans);font-size:14px;line-height:1.4;color:var(--muted);letter-spacing:.04em;
+  }
+  .pilot-list{position:absolute;left:600px;right:60px;top:112px}
+  .pilot-row{padding:12px 0 14px;border-top:1px solid var(--line)}
+  .pilot-row .k{font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+  .pilot-row .v{
+    margin-top:10px;font-family:var(--sans);font-size:20px;line-height:1.35;color:var(--ink);letter-spacing:.01em;
+  }
+  .pilot-row .v.mono{font-family:var(--mono);font-size:17px;letter-spacing:.01em}
+  .p08 .closing{
+    position:absolute;left:60px;top:570px;display:flex;align-items:center;gap:18px;
+  }
+  .p08 .closing .bar{width:2px;height:26px;background:var(--red)}
+  .p08 .closing .text{
+    font-family:var(--song);font-size:22px;line-height:1.5;color:var(--ink);letter-spacing:.02em;
+  }
+  .qr-row{position:absolute;left:600px;top:420px;display:flex;gap:20px}
+  .qr-card{
+    width:150px;height:222px;background:#FFFFFF;border-radius:14px;
+    padding:14px 14px 12px;display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .qr-card img{width:122px;height:122px;display:block;border-radius:0;object-fit:contain;background:#fff}
+  .qr-row.portrait{top:366px}
+  .qr-row.portrait .qr-card{width:170px;height:252px;padding:26px 14px 18px}
+  .qr-row.portrait .qr-card img{width:142px;height:142px}
+  .qr-row.portrait .qr-t{margin-top:auto;font-size:15px;white-space:nowrap}
+
+  /* —— 屏幕放映 —— */
+  #hint{
+    position:fixed;right:22px;bottom:18px;z-index:10;
+    font:400 11px/1 var(--mono);letter-spacing:.04em;color:rgba(201,196,182,.62);
+    transition:opacity .5s ease;pointer-events:none;user-select:none;
+  }
+  #hint.gone{opacity:0}
+
+  @media screen{
+    body:not(.export):not(.asset-wordmark){
+      min-height:100vh;display:grid;place-items:center;background:#050505;
+    }
+    body:not(.export):not(.asset-wordmark) .deck{transform:scale(var(--fit,1))}
+    body:not(.export):not(.asset-wordmark) .page{display:none;position:absolute;inset:0}
+    body:not(.export):not(.asset-wordmark) .page.active{display:block}
+    body:not(.export):not(.asset-wordmark) .page{box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    body.export{background:#0A0A0A;overflow:visible}
+    body.export .deck{width:1280px;height:auto;transform:none}
+    body.export .page{display:block;box-shadow:none}
+    body.export #hint{display:none}
+  }
+
+  @media print{
+    html,body{background:#0A0A0A;overflow:visible}
+    .deck{width:1280px;height:auto;transform:none!important;margin:0}
+    .page{display:block!important;box-shadow:none!important}
+    #hint{display:none!important}
+  }
+
+  /* 仅导出字标资产：透明底、只留 Hotile AI */
+  html.asset-wordmark,
+  body.asset-wordmark{background:transparent!important}
+  body.asset-wordmark .page{background:transparent!important}
+  body.asset-wordmark .hd,
+  body.asset-wordmark .site,
+  body.asset-wordmark .rule,
+  body.asset-wordmark .cn,
+  body.asset-wordmark #hint{display:none!important}
+  body.asset-wordmark .page{display:block!important;box-shadow:none!important}
+  body.asset-wordmark .deck{transform:none!important}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <!-- 01 封面 -->
+  <section class="page cover active" data-page="1" aria-label="封面">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">01 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <div class="wordmark">
+      <span class="hotile">Hotile</span>
+      <span class="ai">AI</span>
+    </div>
+    <div class="cn">AI-Native 酒店系统</div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 02 问题 -->
+  <section class="page p02" data-page="2" aria-label="问题">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">02 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <div class="metrics">
+      <div class="metric"><span class="num">186</span><span class="unit">间房</span></div>
+      <div class="metric"><span class="num">0</span><span class="unit">硬件改造</span></div>
+      <div class="metric"><span class="word">月底盲区</span></div>
+    </div>
+    <div class="divider"></div>
+    <h1 class="headline">不是保洁不想记，是原有工具接不住</h1>
+    <div class="body">
+      <p>托盘损耗靠手记，月底一翻账，缺口早对不上。</p>
+      <p>住客的小事没人接，拖到网上就是一条差评；传统 PMS 又改不动。</p>
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 03 一条线 -->
+  <section class="page p03" data-page="3" aria-label="一条线四段">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">03 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">一条线，四段</h1>
+    <div class="line-cards">
+      <div class="line-card">
+        <div class="tag">01</div>
+        <div class="name">拍托盘入账</div>
+        <div class="desc">保洁拍一张，七格缺项当场成单。</div>
+      </div>
+      <div class="line-card">
+        <div class="tag">02</div>
+        <div class="name">房内礼宾防线</div>
+        <div class="desc">住客在房里说一声，小事不出房门。</div>
+      </div>
+      <div class="line-card">
+        <div class="tag">03</div>
+        <div class="name">实时成本账本</div>
+        <div class="desc">每间房花在哪，当天记清。</div>
+      </div>
+      <div class="line-card">
+        <div class="tag">04</div>
+        <div class="name">越用越准自校准</div>
+        <div class="desc">一次人工纠偏，全店跟着变准。</div>
+      </div>
+    </div>
+    <div class="foot-line"></div>
+    <div class="conclusion">从一次快门，到整间店的小账，都在这条线上。</div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 04 拍托盘 -->
+  <section class="page list-stage p04" data-page="4" aria-label="一线拍记端">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">04 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">拍托盘，自动入账</h1>
+    <div class="lead">保洁对托盘拍一张，缺什么、少几件，当场记进这间房的账。</div>
+    <div class="feature-list">
+      <div class="item"><span class="idx">01</span><div class="name">视觉识别 7 格托盘备品</div><div class="desc">支持多房型先验</div></div>
+      <div class="item"><span class="idx">02</span><div class="name">高置信项自动折叠</div><div class="desc">反光格二选一，一键纠偏</div></div>
+      <div class="item"><span class="idx">03</span><div class="name">一键入账关联房号与单价</div><div class="desc">实时扣减对应批次库存</div></div>
+      <div class="item"><span class="idx">04</span><div class="name">口令语音兜底输入</div><div class="desc">复合补录、断网手动勾选</div></div>
+      <div class="item"><span class="idx">05</span><div class="name">人工纠偏回写光线权重</div><div class="desc">持续抬高免打扰直通率</div></div>
+      <div class="item"><span class="idx">06</span><div class="name">当班楼层战绩与入账凭证</div><div class="desc">每单实时回执</div></div>
+    </div>
+    <span class="caption">实拍 · 1106 房</span>
+    <div class="phone-frame">
+      <img src="assets/shots/staff-1106-ai-390.png" alt="一线拍记端托盘识别实拍">
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 05 差评不出房门 -->
+  <section class="page list-stage p05" data-page="5" aria-label="住客礼宾端">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">05 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">差评不出房门</h1>
+    <div class="lead">住客在房里说一声缺牙刷，补换单直接落到对应的人。</div>
+    <div class="feature-list">
+      <div class="item"><span class="idx">01</span><div class="name">扫码即用，免下载</div><div class="desc">自动绑定当前房号与房型配比</div></div>
+      <div class="item"><span class="idx">02</span><div class="name">6 类高频备品一键加领</div><div class="desc">3 秒直连楼层补给</div></div>
+      <div class="item"><span class="idx">03</span><div class="name">环保续住免换洗一键开关</div><div class="desc">实时核算节能积分与省耗</div></div>
+      <div class="item"><span class="idx">04</span><div class="name">8 类高频诉求房内自闭环</div><div class="desc">潜在问题不过夜、不外溢差评</div></div>
+      <div class="item"><span class="idx">05</span><div class="name">三段式实时履约追踪</div><div class="desc">待派单 → 派送中 → 已放门口</div></div>
+      <div class="item"><span class="idx">06</span><div class="name">内置周边向导问答</div><div class="desc">房内一站式响应</div></div>
+    </div>
+    <span class="caption">实拍 · 1208 房</span>
+    <div class="phone-frame">
+      <img src="assets/shots/guest-progress-390.png" alt="住客礼宾端补换进度实拍">
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 06 全局账本 -->
+  <section class="page list-stage p06" data-page="6" aria-label="店长全局账本与口碑雷达">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">06 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">店长一屏看清每一间房的账</h1>
+    <div class="lead">成本、库存、口碑、自校准、路演联动，一屏管完。</div>
+    <div class="feature-list">
+      <div class="item"><span class="idx">01</span><div class="name">经营总览与试算</div><div class="desc">单房成本、总耗、覆盖率实时算</div></div>
+      <div class="item"><span class="idx">02</span><div class="name">拍记流水复核</div><div class="desc">逐格置信度与纠偏差额全程留痕</div></div>
+      <div class="item"><span class="idx">03</span><div class="name">楼层补货与批次锁</div><div class="desc">临期优先消耗，可锁批与新批入库</div></div>
+      <div class="item"><span class="idx">04</span><div class="name">全渠道口碑雷达</div><div class="desc">多平台舆情聚合、敏感词下钻拦截</div></div>
+      <div class="item"><span class="idx">05</span><div class="name">自校准进化中心</div><div class="desc">64% → 91% 曲线，一键采纳建议</div></div>
+      <div class="item"><span class="idx">06</span><div class="name">分端路演遥控</div><div class="desc">8 套实战场景联动全端、财务 CSV 回流</div></div>
+    </div>
+    <span class="caption">实拍 · 1440 × 900</span>
+    <div class="desktop-frame">
+      <img src="assets/shots/desktop-radar-1440.png" alt="店长端口碑雷达与成本账本实拍">
+    </div>
+    <div class="desk-note">趋势雷达 · 全渠道口碑<br>同屏切总览、流水、补货、RSI</div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 07 自校准 -->
+  <section class="page p07" data-page="7" aria-label="越用越准">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">07 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">越用越准</h1>
+    <div class="subtitle">自校准闭环</div>
+    <div class="cal-stage">
+      <div class="cal-old">
+        <div class="label">学习前</div>
+        <div class="num">64%</div>
+      </div>
+      <svg class="cal-curve" viewBox="0 0 350 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="cal-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#D41432" stop-opacity="0.16"/>
+            <stop offset="1" stop-color="#D41432" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 124 C 120 124, 230 60, 344 44 L 344 226 L 10 226 Z" fill="url(#cal-area)"/>
+        <path d="M10 124 C 120 124, 230 60, 344 44" fill="none" stroke="#D41432" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="10" cy="124" r="3.2" fill="#8E8A80"/>
+        <circle cx="344" cy="44" r="5" fill="#D41432"/>
+      </svg>
+      <div class="cal-main">
+        <div class="label">免人工直通率</div>
+        <div class="num">91%</div>
+      </div>
+      <div class="cal-note">1208 房反光样本 · 一线纠偏自动沉淀</div>
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+  <!-- 08 试点 -->
+  <section class="page p08" data-page="8" aria-label="首站试点">
+    <header class="hd">
+      <img class="logo" src="assets/alphafde-logo.jpeg" alt="AlphaFDE">
+      <span class="pg">08 / 08</span>
+    </header>
+    <div class="rule"></div>
+    <h1 class="title">首站试点，即装即跑</h1>
+    <div class="hotel">西交利物浦国际会议中心</div>
+    <div class="big"><span class="num">186</span><span class="unit">间房</span></div>
+    <div class="locale">首站 · 苏州独墅湖畔</div>
+    <div class="pilot-list">
+      <div class="pilot-row">
+        <div class="k">首站计划</div>
+        <div class="v">1 层 · 20 间 · 4 周</div>
+      </div>
+      <div class="pilot-row">
+        <div class="k">公开方案与展示仓库</div>
+        <div class="v mono">github.com/AlphaFDE/hotile-ai</div>
+      </div>
+      <div class="pilot-row">
+        <div class="k">在线版 PPT</div>
+        <div class="v mono">alphafde.github.io/hotile-ai</div>
+      </div>
+    </div>
+    <div class="qr-row portrait">
+      <div class="qr-card">
+        <img class="qr-img" src="assets/consultation-qr.jpg" alt="AlphaFDE 咨询二维码">
+        <div class="qr-t">AlphaFDE 咨询</div>
+      </div>
+      <div class="qr-card">
+        <img class="qr-img" src="assets/ppt-qr.png" alt="在线版 PPT 二维码">
+        <div class="qr-t">在线版 PPT</div>
+      </div>
+    </div>
+    <div class="closing">
+      <span class="bar"></span>
+      <span class="text">先让一层楼跑起来，再谈整间店。</span>
+    </div>
+    <div class="site">AlphaFDE.cn</div>
+  </section>
+
+</main>
+<div id="hint">← → 空格翻页 · F 全屏</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const deck = document.getElementById('deck');
+  const hint = document.getElementById('hint');
+  const body = document.body;
+
+  if (params.has('export')) body.classList.add('export');
+  if (params.get('asset') === 'wordmark') {
+    document.documentElement.classList.add('asset-wordmark');
+    body.classList.add('asset-wordmark');
+    body.classList.add('export');
+  }
+
+  let index = 0;
+  const wanted = Number(params.get('page'));
+  if (Number.isFinite(wanted) && wanted >= 1 && wanted <= pages.length) index = wanted - 1;
+
+  function show(next) {
+    index = (next + pages.length) % pages.length;
+    pages.forEach((page, i) => page.classList.toggle('active', i === index));
+    if (location.hash !== '#' + (index + 1)) {
+      history.replaceState(null, '', '#' + (index + 1));
+    }
+  }
+
+  function fit() {
+    if (body.classList.contains('export')) return;
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.setProperty('--fit', String(Math.max(0.2, scale)));
+    deck.style.transform = 'scale(' + Math.max(0.2, scale) + ')';
+  }
+
+  function fullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      document.documentElement.requestFullscreen?.();
+    }
+  }
+
+  window.addEventListener('keydown', (event) => {
+    const key = event.key;
+    if (key === 'ArrowRight' || key === 'ArrowDown' || key === ' ' || key === 'PageDown') {
+      event.preventDefault(); show(index + 1);
+    } else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') {
+      event.preventDefault(); show(index - 1);
+    } else if (key === 'Home') {
+      event.preventDefault(); show(0);
+    } else if (key === 'End') {
+      event.preventDefault(); show(pages.length - 1);
+    } else if (key === 'f' || key === 'F') {
+      event.preventDefault(); fullscreen();
+    }
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const n = Number(location.hash.replace('#', ''));
+    if (Number.isFinite(n) && n >= 1 && n <= pages.length) show(n - 1);
+  });
+
+  fit();
+  show(index);
+  if (!body.classList.contains('export')) {
+    setTimeout(() => hint.classList.add('gone'), 3200);
+  }
+})();
+</script>
+</body>
+</html>
